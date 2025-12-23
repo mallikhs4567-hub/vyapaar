@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+:root {
+    --background: 210 20% 98%;
+    --foreground: 217 33% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 217 33% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 33% 12%;
+    --primary: 217 65% 33%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 84% 39%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 217 19% 35%;
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 73% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 65% 33%;
+    --radius: 1rem;
+    --success: 142 71% 37%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+    
+    /* Gradients */
+    --gradient-button: linear-gradient(90deg, hsl(217, 83%, 54%) 0%, hsl(160, 84%, 39%) 100%);
+    --gradient-header: linear-gradient(90deg, hsl(217, 65%, 33%) 0%, hsl(187, 94%, 43%) 100%);
+    --ai-glow: radial-gradient(circle at center, hsla(187, 94%, 43%, 0.4) 0%, transparent 70%);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 217 33% 12%;
+    --sidebar-primary: 217 65% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 96%;
+    --sidebar-accent-foreground: 217 33% 12%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 65% 33%;
+  }
+
+.dark {
+    --background: 222 47% 11%;
+    --foreground: 210 20% 98%;
+    --card: 217 33% 17%;
+    --card-foreground: 210 20% 98%;
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 217 83% 54%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 160 84% 39%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 214 32% 84%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 71%;
+    --destructive-foreground: 222 47% 11%;
+    --border: 217 25% 27%;
+    --input: 217 25% 27%;
+    --ring: 217 83% 54%;
+    --success: 142 71% 45%;
+    --success-foreground: 222 47% 11%;
+    --warning: 48 96% 53%;
+    --warning-foreground: 222 47% 11%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+    
+    /* Gradients */
+    --gradient-button: linear-gradient(90deg, hsl(217, 83%, 54%) 0%, hsl(160, 84%, 39%) 100%);
+    --gradient-header: linear-gradient(90deg, hsl(217, 65%, 33%) 0%, hsl(187, 94%, 43%) 100%);
+    --ai-glow: radial-gradient(circle at center, hsla(187, 94%, 43%, 0.4) 0%, transparent 70%);
+    
+    --sidebar-background: 217 33% 17%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 217 83% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 25% 27%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 217 25% 27%;
+    --sidebar-ring: 217 83% 54%;
+  }
+}
+
+@layer utilities {
+  /* Safe area padding utilities */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left);
+  }
+  .pr-safe {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Touch target utility - minimum 48px for Android */
+  .touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* Touch feedback - ripple effect */
+  .touch-feedback {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .touch-feedback::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+    pointer-events: none;
+  }
+  
+  .touch-feedback:active::after {
+    opacity: 0.1;
+  }
+
+  @keyframes page-slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-page-slide-in {
+    animation: page-slide-in 0.3s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', 'Inter', sans-serif;
+  }
+}
